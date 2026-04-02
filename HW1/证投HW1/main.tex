@@ -1,0 +1,1082 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=0.75in]{geometry} % 减小页边距，设置为1英寸
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xeCJK}
+\usepackage{amsfonts,graphicx,amssymb,bm,amsthm}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikzsymbols}
+\usepackage{enumerate}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[backend=biber, style=numeric, citestyle=numeric, sorting=none]{biblatex}
+\usepackage{tabularx}
+\usepackage{setspace} % 添加 setspace 包
+\usepackage{booktabs} % 用于更好的表格线
+\usepackage{array}    % 用于表格列格式
+\usepackage{caption}  % 用于表格标题
+\usepackage{siunitx}  % 用于数字对齐（推荐使用）
+\usepackage{geometry} % 用于调整页面边距（避免表格溢出）
+\usepackage{makecell} % 在导言区添加（如果未加载）
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\addbibresource{references.bib}
+
+\DeclareFieldFormat{title}{\textit{#1}}  % 标题斜体
+\DeclareFieldFormat[article]{title}{\textit{#1}}  % 文章标题斜体
+\DeclareFieldFormat{date}{\mkbibparens{#1}}  % 日期加括号
+
+\setlength{\headheight}{14.49998pt}
+
+\DeclareFieldFormat{date}{\mkbibparens{#1}}  % 日期加括号
+\DeclareFieldFormat{title}{\textit{#1}}    % 标题斜体
+
+\definecolor{CPPLight}  {HTML} {686868}
+\definecolor{CPPSteel}  {HTML} {888888}
+\definecolor{CPPDark}   {HTML} {262626}
+\definecolor{CPPBlue}   {HTML} {4172A3}
+\definecolor{CPPGreen}  {HTML} {487818}
+\definecolor{CPPBrown}  {HTML} {A07040}
+\definecolor{CPPRed}    {HTML} {AD4D3A}
+\definecolor{CPPViolet} {HTML} {7040A0}
+\definecolor{CPPGray}  {HTML} {B8B8B8}
+\lstset{
+    columns=fixed,       
+    numbers=left,                                        % 在左侧显示行号
+    frame=none,                                          % 不显示背景边框
+    backgroundcolor=\color[RGB]{245,245,244},            % 设定背景颜色
+    keywordstyle=\color[RGB]{40,40,255},                 % 设定关键字颜色
+    numberstyle=\footnotesize\color{darkgray},           % 设定行号格式
+    commentstyle=\it\color[RGB]{0,96,96},                % 设置代码注释的格式
+    stringstyle=\rmfamily\slshape\color[RGB]{128,0,0},   % 设置字符串格式
+    showstringspaces=false,                              % 不显示字符串中的空格
+    language=python,                                        % 设置语言
+    breaklines=true,
+    morekeywords={alignas,continute,friend,register,true,alignof,decltype,goto,
+    reinterpret_cast,try,asm,defult,if,return,typedef,auto,delete,inline,short,
+    typeid,bool,do,int,signed,typename,break,double,long,sizeof,union,case,
+    dynamic_cast,mutable,static,unsigned,catch,else,namespace,static_assert,using,
+    char,enum,new,static_cast,virtual,char16_t,char32_t,explict,noexcept,struct,
+    void,export,nullptr,switch,volatile,class,extern,operator,template,wchar_t,
+    const,false,private,this,while,constexpr,float,protected,thread_local,
+    const_cast,for,public,throw,std},
+    emph={map,set,multimap,multiset,unordered_map,unordered_set,
+    unordered_multiset,unordered_multimap,vector,string,list,deque,
+    array,stack,forwared_list,iostream,memory,shared_ptr,unique_ptr,
+    random,bitset,ostream,istream,cout,cin,endl,move,default_random_engine,
+    uniform_int_distribution,iterator,algorithm,functional,bing,numeric,},
+    emphstyle=\color{CPPViolet}, 
+}
+
+\renewcommand{\emph}[1]{\begin{SimSun}#1\end{SimSun}}
+\newenvironment{concept}[1]{{\bf #1\quad} \begin{SimSun}} {\end{SimSun}\par}
+
+\geometry{left=2.0cm,right=2.0cm,top=2.5cm,bottom=2.5cm}
+\geometry{a4paper, margin=1in}
+
+% 标题格式
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% 封面内容
+\title{
+    \vspace{1cm}
+    \textbf{\huge 北京大学 2025-2026 学年春季学期} \\
+    \vspace{1cm}
+    \textbf{\Huge 证券投资学} \\
+    \vspace{1cm}
+    \textbf{\Large 授课教师：黄海} \\
+    \vspace{2cm}
+    \textbf{\LARGE 第一次小组作业} \\
+    \vspace{2cm}
+}
+\author{
+    \begin{tabular}{l}
+        \huge 郭陈泽杨,李静远,张文杰，于泽凯，李彦臻
+    \end{tabular}
+    \vspace{2cm}
+}
+\date{
+    \textbf{\Large 二〇二六年三月}
+}
+
+\begin{document}
+\setstretch{1.25}
+\maketitle 
+\thispagestyle{empty} 
+\newpage
+% 目录
+\renewcommand{\contentsname}{目录}
+\tableofcontents
+\pagenumbering{gobble}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{全数据段（2000--2025）的收益与风险分析}
+
+根据本次作业要求，本文对A股市场自2000年至2025年全数据段内的投资收益与风险特征进行系统分析。选取全样本期的主要目的在于：一方面，通过较长时间跨度刻画市场的长期收益能力与波动规律；另一方面，覆盖多个典型市场阶段，包括牛市、熊市及震荡时期，从而更全面地反映A股市场在不同宏观环境下的表现。
+
+与仅关注单一时间区间的分析相比，全样本期能够提供更稳定的统计结果，并为后续近20年、近10年及近5年的分阶段比较提供基准。因此，本节分析既是对A股市场长期特征的总体刻画，也是后续细分研究的基础。
+
+在具体研究中，本文以多个宽基指数作为A股市场整体表现的代理变量，通过构建收益率序列与累计净值曲线，并结合年化收益率、波动率、最大回撤及Sharpe比率等指标，对市场的收益能力、风险水平及风险调整后表现进行系统刻画。在此基础上，进一步从时间区间、规模分组及个股层面展开扩展分析，以多维视角揭示A股市场收益与风险的结构性特征。
+
+\subsection{研究思路与分析框架}
+
+基于上述研究目标，本文构建了由“整体市场—时间维度—规模维度—个股层面”逐步展开的分析框架，具体包括以下几个步骤：
+
+首先，选取具有代表性的宽基指数，获取其在2000年至2025年期间的历史价格数据，并进行必要的数据清洗与对齐处理。
+
+其次，在指数价格序列的基础上计算收益率，并构建累计净值序列，用以刻画长期投资表现。同时，围绕收益与风险两个核心维度，计算年化收益率、年化波动率、最大回撤及Sharpe比率等关键指标。
+
+再次，从时间维度出发，对不同区间（全样本期、近20年、近10年及近5年）的收益表现进行对比分析，以考察市场在不同阶段的演化特征。
+
+在此基础上，进一步从横截面角度展开分析：一方面，根据公司市值进行规模分组，构建大盘、中盘与小盘组合，并通过随机抽样与头部样本两种方式比较规模效应的稳定性；另一方面，从个股层面计算Sharpe比率，对高质量股票进行排序与结构分析，以检验规模效应在微观层面的适用性。
+
+最后，通过图形展示与指标对比，对A股市场在全样本期内的收益能力、风险特征以及结构性差异进行综合分析与总结。
+
+\subsection{数据选取与预处理}
+
+首先进行了指数数据的抓取与整理。为了尽可能全面地代表A股市场不同层面的表现，分析中使用了多个具有代表性的指数，包括沪市代表指数、深市代表指数以及若干跨市场宽基指数。
+
+在数据预处理环节，主要包括以下几项工作：
+
+\begin{enumerate}[label=(\arabic*)]
+    \item 将抓取到的日期字段转换为时间序列格式，并设置为索引，以便按照年份、月份或其他时间窗口进行筛选；
+    \item 对价格数据进行缺失值检查与清理，确保样本区间内的观测值能够用于收益率计算；
+    \item 计算相邻交易日之间的收益率序列，为后续波动率、Sharpe比率和净值曲线构建提供基础；
+    \item 在必要时统一不同指数数据的时间区间，保证统计口径一致。
+\end{enumerate}
+
+需要说明的是，基于指数收盘价所计算的收益率在部分情形下可能未完全反映分红再投资收益，因此在解释长期收益时，应当意识到结果可能相对保守。不过，对于本次作业所强调的收益与风险比较而言，这种处理仍然能够较好反映市场价格波动与总体投资特征。
+
+\subsection{指标设定与计算方法}
+
+为了对全样本期A股市场的投资表现进行较为系统的刻画，本文采用以下四类核心指标：
+
+\subsubsection*{1. 累计收益率与年化收益率}
+
+若样本起始价格为 $P_0$，终止价格为 $P_T$，则累计收益率可以表示为：
+
+\[
+R_{\text{cum}} = \frac{P_T}{P_0} - 1
+\]
+
+但由于全样本期跨越时间较长，仅观察累计收益率不便于与不同长度区间进行比较，因此本文更关注年化收益率。设样本覆盖的交易年数为 $N$，则年化收益率可以写为：
+
+\[
+R_{\text{ann}} = \left(\frac{P_T}{P_0}\right)^{1/N} - 1
+\]
+
+
+
+\subsubsection*{2. 年化波动率}
+
+本文采用收益率序列的标准差来衡量市场波动程度，并进一步换算成年化波动率。若日收益率标准差为 $\sigma_d$，则年化波动率通常表示为：
+
+\[
+\sigma_{\text{ann}} = \sigma_d \sqrt{252}
+\]
+
+其中 252 为一年中常用的平均交易日数量。
+
+\subsubsection*{3. 最大回撤}
+
+。若某时点净值为 $NAV_t$，此前历史最高净值为 $\max_{s \le t} NAV_s$，则回撤定义为：
+
+\[
+Drawdown_t = \frac{NAV_t - \max_{s \le t} NAV_s}{\max_{s \le t} NAV_s}
+\]
+
+
+\subsubsection*{4. Sharpe比率}
+
+设年化无风险利率为 $R_f$，则Sharpe比率可以表示为：
+
+\[
+Sharpe = \frac{R_{\text{ann}} - R_f}{\sigma_{\text{ann}}}
+\]
+
+
+\subsection{净值走势曲线分析}
+
+为了从图像上直观展示A股市场在全样本期内的长期表现，本文首先绘制累计净值走势曲线。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{A股市场2000-2025年累积净值走势 (基期=1).png}
+\caption{A股市场2000--2025年累积净值走势（基期=1）}
+\label{fig:nav_trend}
+\end{figure}
+
+净值曲线能够直观地呈现以下几类信息：
+
+\begin{itemize}
+    \item 市场长期是否具有上升趋势；
+    \item 在哪些阶段市场出现了显著上涨；
+    \item 在哪些阶段市场发生了剧烈调整；
+    \item 不同阶段波动的持续时间和恢复速度如何。
+\end{itemize}
+
+
+结合这些图形，可以从宏观上把握A股市场在长期中的基本特征：一方面，市场并非持续单边上涨，而是呈现明显的周期性波动；另一方面，市场在经历较大回撤之后仍具有一定恢复能力，这使得长期持有与短期交易在投资体验上可能存在显著差异。
+
+
+\subsection{不同时间区间的年化收益率比较}
+
+为了进一步分析A股市场在不同时间尺度下的收益特征，本文计算并比较了多个宽基指数在全样本期（2000--2025年）、近20年、近10年和近5年内的年化收益率。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{不同时期的年化收益率对比.png}
+\caption{不同时间区间的年化收益率对比}
+\label{fig:annual_return_compare}
+\end{figure}
+
+从图中可以观察到以下特征：
+
+\begin{itemize}
+    \item 在全样本期和近20年区间内，中证1000指数的年化收益率最高，显著高于其他指数，表明中小盘股票在长期中具有较强的收益能力；
+    \item 沪深300指数表现相对稳健，在各时间区间内均保持中等偏上的收益水平；
+    \item 上证指数和深证成指的收益水平相对接近，但整体低于中小盘指数；
+    \item 中证全债指数的收益较为稳定，但整体水平低于股票类资产，体现出债券资产“低风险、低收益”的特征；
+\end{itemize}
+
+进一步从时间维度来看：
+
+\begin{itemize}
+    \item 在近10年区间内，各指数年化收益率明显下降，反映出市场整体表现较弱；
+    \item 近5年内，各指数收益出现一定分化，其中中证1000仍保持相对较高水平，而沪深300表现有所回落；
+    \item 长期（25年）与中期（20年）收益率较高，说明A股市场的收益具有一定周期性特征；
+\end{itemize}
+
+综合来看，该图表明A股市场的收益不仅依赖于资产类别（股票或债券），也显著受到时间区间的影响。不同投资期限下，市场表现差异明显，这为后续分析“投资期限对收益与风险的影响”提供了重要依据。
+
+
+
+\subsection{收益与风险指标汇总}
+
+在前述分析基础上，本文进一步从时间序列角度，对A股市场的风险水平及风险调整后收益进行刻画。具体而言，分别考察各指数在2000--2025年期间的年度波动率和年度Sharpe比率变化趋势。
+
+\subsubsection{年度波动率分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{A股市场每年波动率走势.png}
+\caption{2000--2025年A股市场每年波动率走势}
+\label{fig:volatility}
+\end{figure}
+
+从波动率走势可以观察到：
+
+\begin{itemize}
+    \item 各指数波动率在不同年份之间波动显著，说明市场风险具有明显的时间变化特征；
+    \item 在部分年份中，波动率出现明显上升，反映出市场不确定性和系统性风险的增强；
+    \item 中证1000指数整体波动率最高，表明中小盘股票风险更大；
+    \item 沪深300指数及上证指数波动相对较低，表现出更强的稳定性；
+    \item 中证全债指数波动率始终较低，体现出债券资产的低风险特征。
+\end{itemize}
+
+整体来看，A股市场风险水平并非稳定不变，而是在不同阶段呈现出明显波动。尤其是在市场剧烈波动时期，风险水平显著上升，投资者面临更大的不确定性。
+
+\subsubsection{年度Sharpe比率分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{A股市场每年夏普比率走势.png}
+\caption{2000--2025年A股市场每年Sharpe比率走势}
+\label{fig:sharpe}
+\end{figure}
+
+从Sharpe比率走势可以观察到：
+
+\begin{itemize}
+    \item Sharpe比率在不同年份之间波动较大，甚至出现负值，说明部分年份风险调整后收益为负；
+    \item 在市场表现较好的年份，Sharpe比率显著上升，反映出收益对风险的补偿较为充分；
+    \item 在市场下跌或震荡阶段，Sharpe比率明显下降甚至为负，表明承担风险未获得相应回报；
+    \item 不同指数之间Sharpe表现存在差异，中证1000在部分年份表现突出，但波动较大；
+    \item 债券指数Sharpe较为稳定，但整体水平不高，体现出“低风险低收益”的特征。
+\end{itemize}
+
+该结果表明，A股市场的风险调整后收益具有明显的周期性特征：在市场上行阶段，投资回报能够有效覆盖风险；而在市场低迷阶段，投资者则面临“高风险低回报”的不利局面。
+
+\subsubsection{综合分析}
+
+结合波动率与Sharpe比率可以进一步得到：
+
+\begin{itemize}
+    \item A股市场具有较高波动率，风险水平整体偏高；
+    \item 风险与收益并非同步变化，在部分时期存在“高风险低收益”的现象；
+    \item 中小盘指数（如中证1000）具有更高收益潜力，但同时伴随更高风险；
+    \item 大盘指数相对稳健，但收益弹性较小；
+    \item 债券资产风险最低，但收益水平有限。
+\end{itemize}
+
+因此，从风险收益匹配的角度来看，A股市场并不总是提供稳定的风险补偿，投资者需要根据市场阶段动态调整投资策略，而不能简单依赖长期平均收益进行决策。
+
+
+\subsection{回撤特征分析}
+
+为了更细致地刻画A股市场在不同年份中的极端风险情况，本文进一步统计了2000--2025年期间每一年的最大回撤，并进行可视化分析。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{A股市场每年最大回撤走势.png}
+\caption{2000--2025年A股市场每年最大回撤走势}
+\label{fig:annual_drawdown}
+\end{figure}
+
+从每年最大回撤走势可以观察到以下特征：
+
+\begin{itemize}
+    \item 不同年份之间最大回撤差异显著，表明市场风险具有明显的时间异质性；
+    \item 在部分年份中，最大回撤幅度较大，反映出市场曾经历较为剧烈的下跌阶段；
+    \item 高回撤年份通常集中出现，呈现出阶段性风险聚集特征；
+    \item 相比之下，也存在回撤较小的年份，说明市场在某些阶段相对平稳。
+\end{itemize}
+
+进一步来看，年度最大回撤能够反映投资者在单一年份内可能面临的最极端损失情形。即使长期来看市场具有正收益，在某些年份中仍可能出现较大的亏损风险。
+
+因此，该结果说明：A股市场的风险不仅体现在长期波动上，更体现在不同年份之间风险水平的不稳定性。对于投资者而言，这意味着即使采用长期投资策略，也需要具备承受短期大幅回撤的能力。
+
+
+\subsection{按规模分组进行分析}
+
+在上述全市场分析的基础上，本文进一步从公司市值角度出发，对股票进行规模分组，并构建对应组合指数，以分析不同规模公司在全样本期内的收益与风险特征。
+
+具体而言，根据股票市值对全部样本进行排序，并划分为大盘股、中盘股和小盘股三类。通过这种方式，可以将整体市场表现拆解为不同规模公司的贡献，从而更细致地理解收益与风险的来源结构。
+
+在完成分组后，本文采用两种方法构建不同规模组合，以提高结果的稳健性，并避免单一选样方法带来的偏差。
+
+\subsubsection{随机抽取公司}
+
+首先，在每一规模组内随机抽取一定数量的股票，构建对应组合指数，并计算其累计净值及收益风险指标。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{大中小盘规模指数净值走势（2000-2025，月频等权）.png}
+\caption{不同规模随机组合净值走势（2000--2025年）}
+\label{fig:size_random_nav}
+\end{figure}
+
+从净值走势可以观察到：
+
+\begin{itemize}
+    \item 大盘指数整体表现最为突出，长期累计净值显著高于中盘和小盘；
+    \item 中盘指数处于中间水平，表现稳定但略逊于大盘；
+    \item 小盘指数整体增长较慢，长期收益相对较低；
+    \item 三类指数在市场波动阶段表现出同步性，但幅度存在差异。
+\end{itemize}
+
+该结果表明，在随机抽样条件下，大盘股在全样本期内表现出更强的长期收益能力，这与通常认知中的“小盘股高收益”存在一定差异。
+
+\vspace{0.5em}
+
+进一步，从风险收益角度，对不同时间区间内的表现进行分析：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{不同年份规模指数收益风险.png}
+\caption{不同规模组合的收益-风险分布（近5年/10年/20年）}
+\label{fig:size_random_risk}
+\end{figure}
+
+从收益-风险散点图可以观察到：
+
+\begin{itemize}
+    \item 在近20年区间，小盘股具有较高收益，同时伴随较高波动率；
+    \item 中盘股在收益与风险之间取得一定平衡，处于中间位置；
+    \item 大盘股波动率最低，但收益水平相对较低；
+    \item 在近10年和近5年区间，不同规模之间的差异有所缩小；
+    \item 部分时期中盘股甚至表现出更优的风险收益比。
+\end{itemize}
+
+综合来看：
+
+\begin{itemize}
+    \item 小盘股具有更高的潜在收益，但同时承担更高风险；
+    \item 大盘股更加稳健，但收益弹性有限；
+    \item 中盘股在部分时间区间表现出较好的风险收益平衡；
+    \item 规模效应在不同时间区间表现不稳定，具有明显的阶段性特征。
+\end{itemize}
+
+因此，在随机抽样条件下，规模效应并非始终显著，其表现依赖于时间区间及市场环境，说明仅依赖规模进行投资决策可能存在局限性。
+
+\subsubsection{选取每类公司的前500只股票}
+
+为了进一步考察规模效应的稳定性，本文在每一规模组中按照市值排序，选取市值最大的前500只股票构建组合指数，并分析其收益与风险特征。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{方法2大中小盘规模指数净值走势.png}
+\caption{不同规模头部组合净值走势（2000--2025年）}
+\label{fig:size_top_nav}
+\end{figure}
+
+从净值走势可以观察到：
+
+\begin{itemize}
+    \item 大盘指数表现最为突出，长期累计净值显著高于中盘和小盘；
+    \item 中盘指数次之，整体呈现稳步上升趋势；
+    \item 小盘指数增长相对较慢，长期表现明显落后；
+    \item 三类指数在市场波动阶段呈现同步性，但收益差距随时间逐步扩大。
+\end{itemize}
+
+该结果表明，在选取各规模组中市值最大的公司后，大盘股的优势更加明显，长期收益显著领先于中小盘股票。
+
+\vspace{0.5em}
+
+进一步，从风险收益角度对不同时间区间进行分析：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{方法2规模指数收益风险.png}
+\caption{不同规模头部组合的收益-风险分布（近5年/10年/20年）}
+\label{fig:size_top_risk}
+\end{figure}
+
+从收益-风险散点图可以观察到：
+
+\begin{itemize}
+    \item 在近20年区间，小盘股具有最高收益，同时伴随最高波动率；
+    \item 中盘股在收益与风险之间表现出较好的平衡；
+    \item 大盘股波动率最低，但收益水平相对较低；
+    \item 在近10年和近5年区间，中盘股在风险收益比上表现更优；
+    \item 不同规模之间的风险收益关系在不同时间区间存在明显变化。
+\end{itemize}
+
+综合来看：
+
+\begin{itemize}
+    \item 小盘股在长期具有较高收益潜力，但风险显著更高；
+    \item 大盘股表现稳健，适合风险厌恶型投资者；
+    \item 中盘股在部分时间区间呈现出较优的风险收益匹配；
+    \item 规模效应在不同时间区间表现出明显的阶段性。
+\end{itemize}
+
+\subsubsection{随机抽样与头部样本的对比分析}
+
+为了进一步分析规模效应的来源，本文对随机抽样方法与选取头部公司方法的结果进行比较。
+
+从对比结果可以发现：
+
+\begin{itemize}
+    \item 在头部样本中，大盘股优势更加明显；
+    \item 不同规模之间的收益差异被显著放大；
+    \item 随机抽样结果中规模差异相对较弱，而头部样本中差异更加清晰；
+    \item 样本筛选方式对规模效应的表现具有重要影响。
+\end{itemize}
+
+这一结果表明，规模效应不仅取决于公司市值本身，还与样本中公司的质量密切相关。当仅随机选取公司时，不同规模之间的差异可能被弱化；而当聚焦于各规模中的头部公司时，规模之间的结构性差异会更加明显。
+
+因此，规模效应在一定程度上反映的是“优质公司在不同规模中的分布特征”，而不仅仅是单纯的市值大小差异。这也说明，在实际投资中，仅依据市值划分进行配置可能不足以解释收益差异，还需要结合公司基本面或质量因素进行进一步分析。
+
+\subsection{进一步对个股Sharpe Ratio的分析}
+
+从前述规模指数分析结果来看，在不同时间区间内，大盘股整体表现优于中盘和小盘股。然而，这一结论可能受到样本结构的影响：大中型公司通常经历了市场筛选，而小型公司中存在较多表现不佳的个体，从而拉低整体表现。
+
+因此，有必要从个股层面出发，进一步分析不同规模公司中“优质公司”的分布情况。本文通过计算各股票的Sharpe Ratio，并对其排序，选取排名前500的公司，统计其在不同规模类别中的占比。
+
+\vspace{0.5em}
+
+\subsubsection{Sharpe Ratio前10公司示例}
+
+为直观展示高Sharpe个股特征，选取不同时间区间Sharpe Ratio排名前10的公司，展示如下：
+
+\begin{table}[H]
+\centering
+\caption{不同时间区间Sharpe Ratio前10公司}
+\begin{tabular}{ccc}
+\toprule
+股票代码 & Sharpe Ratio & 时间区间 \\
+\midrule
+sh.688531 & 1.747 & 近20年 \\
+sz.301345 & 1.686 & 近20年 \\
+sh.688392 & 1.527 & 近20年 \\
+sz.301209 & 1.107 & 近20年 \\
+sh.603288 & 0.964 & 近20年 \\
+sh.688205 & 0.939 & 近20年 \\
+sz.002028 & 0.938 & 近20年 \\
+sz.301073 & 0.898 & 近20年 \\
+sh.603151 & 0.891 & 近20年 \\
+
+\midrule
+sh.688531 & 1.747 & 近10年 \\
+sz.301345 & 1.686 & 近10年 \\
+sh.688392 & 1.527 & 近10年 \\
+sz.002028 & 1.029 & 近10年 \\
+sh.688663 & 1.023 & 近10年 \\
+sh.688205 & 0.939 & 近10年 \\
+sh.603288 & 0.937 & 近10年 \\
+
+\midrule
+sh.688531 & 1.747 & 近5年 \\
+sz.002028 & 1.690 & 近5年 \\
+sz.301345 & 1.686 & 近5年 \\
+sh.688392 & 1.527 & 近5年 \\
+sh.603766 & 1.167 & 近5年 \\
+sh.600096 & 1.155 & 近5年 \\
+sh.601288 & 1.152 & 近5年 \\
+sh.600012 & 0.996 & 近5年 \\
+\bottomrule
+\end{tabular}
+\label{tab:sharpe_top10}
+\end{table}
+
+从表中可以观察到：
+
+\begin{itemize}
+    \item 高Sharpe公司在不同时间区间具有较强稳定性，部分公司多次出现；
+    \item 高Sharpe公司并不局限于传统大盘蓝筹，也包含部分成长型公司；
+    \item Sharpe较高意味着这些公司在单位风险下获得了更高收益。
+\end{itemize}
+
+\vspace{0.5em}
+
+\subsubsection{Top500公司规模分布}
+
+进一步统计Sharpe Ratio排名前500公司的规模构成：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{不同时期 Sharpe Ratio 前500名公司的规模类别比例.png}
+\caption{不同时间区间Sharpe Ratio前500公司规模占比}
+\label{fig:sharpe_distribution}
+\end{figure}
+
+从图中可以观察到：
+
+\begin{itemize}
+    \item 在各时间区间内，大盘公司占比最高，但比例呈下降趋势；
+    \item 中盘和小盘公司的占比逐步上升，尤其是在近5年中更加明显；
+    \item 小盘公司在高Sharpe组合中的占比持续增加，说明其优质个股数量有所提升；
+    \item 不同规模之间的差距较指数层面明显缩小。
+\end{itemize}
+
+\vspace{0.5em}
+
+\subsubsection{综合分析}
+
+综合个股层面结果可以得到：
+
+\begin{itemize}
+    \item 大盘股在整体表现上仍占优势，但并未垄断高质量公司；
+    \item 中小盘中同样存在大量高Sharpe个股；
+    \item 指数层面“大盘优于小盘”的结论，在个股层面被明显弱化；
+    \item 个股选择在投资收益中具有重要作用。
+\end{itemize}
+
+因此，可以认为：规模效应在组合层面较为明显，但在个股层面并不具有绝对优势。投资收益不仅取决于公司规模，还与个股质量密切相关。
+
+\subsection{本节总结}
+
+综合以上对2000--2025年全样本期A股市场的收益与风险分析，可以从整体、时间维度、规模维度以及个股层面得到如下结论：
+
+\begin{itemize}
+    \item 从整体市场表现来看，A股市场在长期内具有正收益特征，但同时伴随着较高波动性与显著回撤风险，体现出典型的“高风险—潜在高收益”特征；
+    
+    \item 从时间维度来看，市场收益与风险具有明显的阶段性特征，不同时间区间之间差异显著，说明投资期限对投资结果具有重要影响；
+    
+    \item 从风险角度来看，波动率与最大回撤在不同年份之间变化较大，Sharpe比率呈现明显周期性，表明风险补偿并不稳定；
+    
+    \item 从规模维度来看，不同规模股票之间确实存在收益与风险差异，但这一差异在很大程度上依赖于样本选择方式：随机抽样下规模效应较弱，而在头部样本中差异更加显著；
+    
+    \item 从个股层面来看，大盘股虽在整体上表现更优，但中小盘中同样存在大量高Sharpe个股，说明规模并不能完全决定投资质量；
+    
+    \item 综合而言，指数层面的结论与个股层面存在一定差异，规模效应更多体现为组合特征，而非单个公司层面的绝对规律。
+\end{itemize}
+
+因此，本节分析表明：A股市场的收益与风险特征具有明显的多维度结构，其表现不仅取决于时间区间与市场环境，还受到样本选择方式与个股质量的影响。在实际投资中，单一维度（如规模或历史平均收益）难以全面刻画市场特征，需要结合多维度信息进行综合判断。
+
+\subsection{AI使用情况}
+本部分由组员郭陈泽杨完成，具体的AI使用相关内容如下：
+\begin{enumerate}
+    \item 利用AI确定沪深市场基本构成，了解上市公司、债券、基金等代码特征
+    \item 利用AI定制化查询所需数据的可能来源和获取途径，如从baostock、akshare中获取上证、深证、沪深300、中证1000，从中证指数官网下载中证全债数据
+    \item 在DeepSeek上查询akshare、baostock调取数据的函数名称和参数含义，如bs.query\_history\_k\_data\_plus、bs.query\_all\_stock、ak.bond\_zh\_hs\_cov\_spot等函数
+\end{enumerate}
+
+\newpage
+
+
+\section{股票,债券,货币的收益风险对比}
+\subsection{内容与创新点简介}
+历史数据对齐方法论：基于终值锚定的反向归约算法为了确保定投回测数据与官方公布的 2006 年底 vs. 2025 年底 目标点位实现零误差对齐，本研究弃用了传统的“预估年化股息率”法，改用金融工程中更严谨的反向归约（Back-fitting）算法。\par
+1. 核心逻辑:由果导因 (Inverse Engineering)传统做法通常先设定一个固定的年化股息率（如 2.0\%）进行前向计算，但由于不同历史时期的分红节奏差异以及交易日数量的波动，往往会导致终值偏离。本研究的改进方案：首先锁定官方给出的起始点和终点点位，计算出这 19 年间全收益指数（TR）相对于价格指数（Price）的累计超额收益倍数，随后将该“溢价”平摊至回测序列的每一天。\par
+2. 数学计算步骤:以 沪深 300 (HS300) 为例，具体还原过程如下：第一步：计算价格指数真实增长倍数 ($G_p$)$$G_p = \frac{\text{2025 年底价格 (4629.94)}}{\text{2006 年底价格 (2041.05)}} \approx 2.2684 \text{ 倍}$$第二步：计算全收益指数真实增长倍数 ($G_{tr}$)$$G_{tr} = \frac{\text{2025 年底全收益 (6826.62)}}{\text{2006 年底全收益 (2079.90)}} \approx 3.2822 \text{ 倍}$$第三步：提取纯分红产生的“总溢价因子” ($F$)$$F = \frac{G_{tr}}{G_p} = \frac{3.2822}{2.2684} \approx 1.4469 \text{ 倍}$$结论： 在这 19 年间，分红再投资产生的累计贡献使得总财富比单纯持有价格指数多出 44.69\%。第四步：计算隐含日分红率 ($r_{daily}$)统计数据源（如 hs300\_standard.csv）中的总交易天数（设为 $N$ 天），利用复利公式反推每日需补偿的收益：$$(1 + r_{daily})^N = 1.4469 \implies r_{daily} = \sqrt[N]{1.4469} - 1$$该 $r_{daily}$ 即为实现终值对齐的最精确系数。\par
+3. 初始缺口处理 (Initial Ratio)由于 2006 年底时全收益指数（2079.90）已高于价格指数（2041.05），在合成序列时需设定初始比例系数：$$Ratio_{0} = \frac{2079.90}{2041.05} \approx 1.0190$$每日全收益点位计算公式：$$TR_t = Price_{t} \times Ratio_{0} \times (1 + r_{daily})^t$$注：$t$ 为自 2007 年首个交易日起算的序列索引。\par
+4. 终值完美匹配： 自动适配 CSV 数据长度，确保回测终点精准锁定官方数据（HS300: 6826.62 / ZZ1000: 8735.39）。消除日期偏差： 避免了因样本缺失导致的终值漂移，实现逻辑闭环。本研究采用终值锚定法（Terminal Anchor Method），基于中证指数公司官方发布的 2006-2025 历史区间净值增长差额，反向推导隐含日均分红再投资收益率，以确保回测模型具有最高精度的实证支持。\par
+总结： 这种调整本质上是将 19 年的总分红收益精准平摊到了每一个交易日，使回测曲线既保留了价格指数的波动特征，又在终点上与官方财富增长路径完全一致.
+\subsection{股票，货币，债券收益对比}
+我们先讨论一下股票，货币，债券在过去一段时间的收益如何\\
+在股票市场,大盘走势如下:
+通过观察各资产类别的累计净值曲线，我们可以清晰地划分出不同资产的收益层级：
+
+\textbf{股票：高波动率与高爆发力}\par
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{04_沪深300(大盘全收益)_净值.png} % 路径和文件名
+    \caption{沪深300全收益净值} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{08_中证1000(小盘全收益)_净值.png} % 路径和文件名
+    \caption{中证1000全收益净值} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+股票资产在长周期内展现了最强的增值能力，但内部存在分化：
+\begin{itemize}
+    \item \textbf{小盘股（中证1000）：} 进攻性最强。虽然在2015年后经历了剧烈波动，但截至2026年，其净值依然维持在 \textbf{6.0} 左右的高位，长期回报潜力巨大。
+    \item \textbf{大盘股（沪深300）：} 稳健增长。从2008年的基准点起步，尽管经历了多次牛熊转换，2026年净值回升至 \textbf{3.3} 左右，显著跑赢固收类资产。
+\end{itemize}
+
+\textbf{债券：波动较小且净值增长较稳健}\par
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{10_中证全债(债券)_净值.png} % 路径和文件名
+    \caption{中证全债(债券)净值} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\textbf{中证全债} 指数呈现出平滑的上升通道。截至2026年，其净值约为 \textbf{2.1}。虽然在绝对收益上不及股票，但其优势在于几乎不受股市崩盘影响，提供了持续且可预期的正收益。
+
+\textbf{货币：流动性最好,波动最小}\par
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{12_货币市场(现金)_净值.png} % 路径和文件名
+    \caption{货币市场(现金)净值} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\textbf{货币市场} 基金曲线最为平缓，最终净值约为 \textbf{1.7}。其主要功能是替代现金管理，确保本金安全并提供略高于银行活期的收益，难以实现资产的跨越式增值。
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=收益排序（截至2026年）]
+$$ \text{中证1000 (小盘股)} > \text{沪深300 (大盘股)} > \text{中证全债 (债券)} > \text{货币市场} $$
+\end{tcolorbox}
+\subsection{风险对比分析}
+风险主要体现在净值曲线的波动率（Volatility）和最大回撤（Max Drawdown）上：
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=1.1\textwidth]{32_All_滚动波动率.png} % 路径和文件名
+    \caption{各大类资产波动率对比} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{股票(极高风险):}
+    \begin{itemize}
+        \item \textit{剧烈波动：} 沪深300和中证1000的曲线呈现剧烈的“过山车”形态，波动极其巨大。
+        \item \textit{深度回撤：} 2008年金融危机及2015年股灾期间，股票资产均出现了大幅下跌。特别是中证1000，其波动幅度远大于沪深300，投资者需承受巨大的心理压力和潜在的本金大幅缩水风险。
+    \end{itemize}
+    
+    \item \textbf{债券（中低风险）：}
+    \begin{itemize}
+        \item \textit{抗跌性强：} 债券曲线几乎没有明显的下行深坑。即使在股市暴跌的年份，债券依然保持了正收益或微跌，起到了极佳的防御作用。
+    \end{itemize}
+    
+    \item \textbf{货币（极低风险）：}
+    \begin{itemize}
+        \item \textit{近乎无波动：} 曲线呈单边上行，仅在收益增速上略有变化，本金安全性极高。
+    \end{itemize}
+\end{enumerate}
+
+\begin{tcolorbox}[colback=red!5!white,colframe=red!75!black,title=风险排序（波动率由高到低）]
+$$ \text{中证1000} > \text{沪深300} > \text{中证全债} > \text{货币市场} $$
+\end{tcolorbox}
+\begin{figure}[H] % [h]表示尽量放在当前位置；
+    \centering
+    \includegraphics[width=1.1\textwidth]{21_All_各大类资产动态回撤对比.png} % 路径和文件名
+    \caption{年度动态回撤图} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{各年年末动态回撤幅度}
+\begin{tabular}{
+    S[table-format=4.0] % 年份
+    S[table-format=-1.3] % 沪深300(大盘价格)
+    S[table-format=-1.3] % 沪深300(大盘全收益)
+    S[table-format=-1.3] % 中证1000(小盘价格)
+    S[table-format=-1.3] % 中证1000(小盘全收益)
+    S[table-format=1.3]   % 中证全债(债券)
+    S[table-format=1.3]   % 货币市场(现金)
+}
+\toprule
+{年份} & 
+{\makecell{沪深300\\(大盘价格)}} & 
+{\makecell{沪深300\\(大盘全收益)}} & 
+{\makecell{中证1000\\(小盘价格)}} & 
+{\makecell{中证1000\\(小盘全收益)}} & 
+{\makecell{中证全债\\(债券)}} & 
+{\makecell{货币市场\\(现金)}} \\
+\midrule
+2007 & -0.092 & -0.088 & -0.035 & -0.033 & 0.000 & 0.000 \\
+2008 & -0.691 & -0.683 & -0.634 & -0.631 & 0.000 & 0.000 \\
+2009 & -0.392 & -0.365 & -0.122 & -0.110 & 0.000 & 0.000 \\
+2010 & -0.468 & -0.433 & -0.088 & -0.087 & 0.000 & 0.000 \\
+2011 & -0.601 & -0.567 & -0.388 & -0.384 & 0.000 & 0.000 \\
+2012 & -0.571 & -0.525 & -0.397 & -0.388 & 0.000 & 0.000 \\
+2013 & -0.604 & -0.553 & -0.207 & -0.190 & 0.000 & 0.000 \\
+2014 & -0.399 & -0.308 & -0.095 & -0.094 & 0.000 & 0.000 \\
+2015 & -0.365 & -0.295 & -0.293 & -0.290 & 0.000 & 0.000 \\
+2016 & -0.437 & -0.362 & -0.434 & -0.428 & 0.000 & 0.000 \\
+2017 & -0.314 & -0.208 & -0.532 & -0.524 & 0.000 & 0.000 \\
+2018 & -0.488 & -0.397 & -0.705 & -0.698 & 0.000 & 0.000 \\
+2019 & -0.303 & -0.163 & -0.629 & -0.617 & 0.000 & 0.000 \\
+2020 & -0.113 & 0.000 & -0.557 & -0.540 & 0.000 & 0.000 \\
+2021 & -0.159 & -0.135 & -0.466 & -0.442 & 0.000 & 0.000 \\
+2022 & -0.341 & -0.309 & -0.581 & -0.559 & 0.000 & 0.000 \\
+2023 & -0.416 & -0.375 & -0.608 & -0.584 & 0.000 & 0.000 \\
+2024 & -0.330 & -0.269 & -0.603 & -0.577 & 0.000 & 0.000 \\
+2025 & -0.212 & -0.124 & -0.494 & -0.456 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=1.1\textwidth]{28_All_各大类资产最大回撤对比.png} % 路径和文件名
+    \caption{各大类资产最大回撤对比} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\subsection{核心投资启示}
+
+综合上述图表分析，我们可以得出以下关于资产配置的结论：
+
+\begin{table}[H]
+\centering
+\caption{不同资产类别的特征矩阵}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{资产类别} & \textbf{收益潜力} & \textbf{风险等级} & \textbf{主要功能} \\ \midrule
+\textbf{股票} & 高 & 高 & 资产增值、博取超额收益 \\
+\textbf{债券} & 中 & 低 & 降低组合波动、防御风险 \\
+\textbf{货币} & 低 & 极低 & 流动性管理、现金替代 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{关键结论}
+\begin{itemize}
+    \item \textbf{盈亏同源：} 想要获得中证1000或沪深300的高收益，就必须忍受其伴随的高波动和深回撤。
+    \item \textbf{股债互补（跷跷板效应）：} 观察图表可见，在股市低迷期（如2018年、2022年），债券往往表现稳健。将股票与债券组合持有，可以有效平滑账户净值曲线。
+    \item \textbf{多元化配置：} 单纯持有现金跑不赢通胀，单纯持有股票心理压力过大。最优策略是根据个人的风险承受能力，在进攻型资产（股票）和防守型资产（债券/货币）之间进行合理分配。
+\end{itemize}
+\subsection{k-定投模型}
+\par
+k-定投模型也是本文的一个重要创新点。\par
+本报告特有的“k-定投”模型说明在本研究中，我们采用了一种更贴合个人投资者职业生涯路径的动态定投模型（记作 $k$-定投）：起始投入：首期投入 1 元。\par
+动态增额：考虑到投资者收入随工龄增长的实际情况，每隔 252 个交易日（约一个法定年度），下一次定投金额设为上一次的 1.05 倍（年化 5\% 增幅）。\par
+计算终点：在完成第k次定投后，继续持有 252 个交易日，以观察该定投周期结束后的最终财富积累效果。\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{46_All_k1定投累计价值.png}
+\caption{1年k-定投模型结果}
+\label{tab:summary_stats}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{50_All_k5定投累计价值.png}
+\caption{5年k-定投模型结果}
+\label{tab:summary_stats}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{57_All_k12定投累计价值.png}
+\caption{12年k-定投模型结果}
+\label{tab:summary_stats}
+\end{figure}
+根据图中结果:本人总结出如下结论:\par
+长期定投或者根据时间逐步管理仓位，能够在一定程度上减缓资产在一定时间内由于价格剧烈波动，带来的持仓成本差异的不确定性风险，使投资者的收益率与资产长期的走势进行更精确的匹配。但无法从根本上消除资产价格长期下跌的潜在风险。当资产长期下跌时，投资者依然会蒙受损失。然而对于以指数为参照的投资组合，往往以十年以上的维度，资产会出现逐步增长的趋势，长期定投能在一定程度上为投资者带来比较稳健的收益。
+\subsection{不同期限定投下的结果}
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{61_All_定投1至3年_总收入散点图.png} % 路径和文件名
+    \caption{定投1至3年总收入散点图} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{63_All_定投7至9年_总收入散点图.png} % 路径和文件名
+    \caption{定投7至9年总收入散点图} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\begin{figure}[H] % [h]表示尽量放在当前位置
+    \centering
+    \includegraphics[width=0.8\textwidth]{65_All_定投13至15年_总收入散点图.png} % 路径和文件名
+    \caption{定投13至15年总收入散点图} % 图片说明
+    \label{fig:my_image} % 用于引用的标签
+\end{figure}
+\begin{itemize}
+    \item \textbf{Figure21}：核心资产1-3年期定投的累计总收入分布。
+    \item \textbf{Figure22}：核心资产7-9年期定投的累计总收入分布。
+    \item \textbf{Figure23}：核心资产13-15年期定投的累计总收入分布。
+\end{itemize}
+
+\textbf{风险对比（横轴：标准差）}
+\begin{itemize}
+    \item \textbf{货币市场（现金）}：风险最低，标准差接近0。
+    \item \textbf{债券（中证全债）}：风险略高于货币，但远低于股票。
+    \item \textbf{股票（沪深300、中证1000）}：风险显著更高，标准差在2-4之间，随投资期限延长略有上升。
+\end{itemize}
+\textbf{收益对比（纵轴：累计总价值均值）}
+\begin{itemize}
+    \item \textbf{货币市场}：收益最低，3年期累计收益总价值均值约为3.3个单位，9年期累计收益总价值均值约为12.8个单位，15年期累计收益总价值约为26.3个单位。
+    \item \textbf{债券}：收益高于货币，3年期累计收益总价值均值约为3.4个单位，9年期累计收益总价值均值约为13.5个单位，15年期累计收益总价值约为29个单位。
+    \item \textbf{股票}：
+    \begin{itemize}
+        \item 沪深300（大盘）：3年期累计收益总价值均值约为3.5个单位，9年期累计收益总价值均值约为15个单位，15年期累计收益总价值约为29个单位。
+        \item 中证1000（小盘）：3年期累计收益总价值均值约为3.8个单位，9年期累计收益总价值均值约为13.8个单位，15年期累计收益总价值约为26.5个单位。
+    \end{itemize}
+\end{itemize}
+\textbf{风险调整后收益}
+\begin{itemize}
+    \item \textbf{短期（1-3年）}：股票风险高但收益优势不明显，债券和货币更稳健。
+    \item \textbf{长期（13-15年）}：股票收益显著超越债券和货币，尤其大盘股表现突出。
+\end{itemize}。
+\subsection{总结}
+\begin{itemize}
+    \item \textbf{高风险高收益}：股票长期收益最高，但波动大。
+    \item \textbf{低风险低收益}：货币和债券风险低，但长期收益有限。
+    \item \textbf{投资期限影响}：长期投资可平滑股票波动，提升收益。
+\end{itemize}
+\subsection{AI使用情况}
+本部分由组员李静远完成，具体的AI使用相关内容如下：
+\begin{enumerate}
+    \item 利用AI完成特定编程任务，如通过akashare调取数据，整理指数csv文件行名列名格式
+    \item 利用AI查询部分指数，如沪深300全收益指数的来源与出处
+
+\end{enumerate}
+
+\newpage
+
+
+
+
+
+\section{投资期限对收益与风险的影响分析}
+
+在前述全样本分析基础上，本文进一步从“投资期限”这一关键维度出发，研究不同入场时点与持有期限对收益与风险的影响。相比传统基于时间切片（如近5年、近10年）的分析方法，本部分采用“滚动窗口”方法，从任意时点出发计算未来收益与风险指标，从而更真实地刻画投资者在实际决策中的收益分布特征。
+
+具体而言，本文选取上证50、沪深300和中证1000作为代表不同规模风格的宽基指数，并分别计算：
+
+\begin{itemize}
+    \item 未来1年持有收益率；
+    \item 未来3年持有收益率（年化）；
+    \item 波动率、Sharpe比率、最大回撤等风险指标；
+    \item 收益分布特征（偏度、峰度、VaR等）。
+\end{itemize}
+
+通过这些指标，可以系统分析投资期限对收益稳定性、风险暴露及极端事件影响的作用机制。
+
+\subsection{不同持有期收益率分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{avg_return.png}
+\caption{A股核心宽基指数：不同入场时点下未来1年与3年持有期收益率比较}
+\label{fig:forward_return}
+\end{figure}
+
+从图中可以观察到：
+
+\begin{itemize}
+    \item 1年期收益率波动极大，在牛市阶段可达到极高水平，但在熊市中迅速转为负值；
+    \item 3年期年化收益率明显更加平滑，极端收益被显著压缩；
+    \item 长期来看，3年期收益大多围绕正收益区间波动，而1年期频繁出现亏损；
+\end{itemize}
+
+说明长期投资的核心作用在于降低收益的不确定性，而非提高收益上限。
+
+\subsection{收益与风险统计特征}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{comparison.png}
+\caption{A股市场不同投资期限的收益与风险特征对比（2000--2025）}
+\label{tab:summary_stats}
+\end{figure}
+
+从统计结果可以看出：
+
+\begin{itemize}
+    \item 3年期收益中位数为正，而1年期为负；
+    \item 3年期正收益概率高于1年期；
+    \item 3年期波动率显著低于1年期；
+    \item Sharpe比率差异不显著，说明风险收益比未明显改善；
+\end{itemize}
+
+这表明长期投资提高的是“胜率”，而非“收益效率”。
+
+\subsection{收益分布特征（ECDF分析）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecdf_comparison.png}
+\caption{沪深300指数：1年期与3年期投资收益率累积分布函数（ECDF）比较}
+\label{fig:ecdf}
+\end{figure}
+
+从分布函数可以直接读出：
+
+\begin{itemize}
+    \item 1年期亏损概率约为50\%；
+    \item 3年期亏损概率下降至约40\%；
+\end{itemize}
+
+说明拉长投资期限能够显著降低亏损发生概率。
+
+\subsection{尾部风险分析（VaR）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{forward_VaR.png}
+\caption{A股核心宽基指数：不同入场时点下未来持有期95\%风险价值（VaR）的动态变化}
+\label{fig:var}
+\end{figure}
+
+可以观察到：
+
+\begin{itemize}
+    \item 1年期VaR波动较大，极端风险明显；
+    \item 3年期VaR更为稳定，尾部风险显著降低；
+\end{itemize}
+
+说明长期投资可以缓解短期极端损失风险。
+
+\subsection{分布形态分析（偏度与峰度）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{kurtosis.png}
+\caption{收益率峰度动态变化}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{skewness.png}
+\caption{收益率偏度动态变化}
+\end{figure}
+
+从分布特征来看：
+
+\begin{itemize}
+    \item 1年期收益具有明显厚尾和偏态特征；
+    \item 3年期分布更接近正态；
+\end{itemize}
+
+说明短期投资更容易受到极端事件影响。
+
+\subsection{最大回撤分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{max_drawdown.png}
+\caption{未来持有期最大回撤动态变化}
+\label{fig:mdd}
+\end{figure}
+
+可以观察到：
+
+\begin{itemize}
+    \item 3年期最大回撤普遍大于1年期；
+    \item 极端情况下长期持有可能经历更深亏损；
+\end{itemize}
+
+说明长期投资并不能避免极端风险，只是降低其发生频率。
+
+\subsection{风险调整收益（Sharpe比率）}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{sharpe.png}
+\caption{未来持有期Sharpe比率动态变化}
+\label{fig:sharpe}
+\end{figure}
+
+可以看出：
+
+\begin{itemize}
+    \item 1年期Sharpe波动较大；
+    \item 3年期Sharpe更加稳定；
+    \item 长期投资并未显著提高Sharpe水平；
+\end{itemize}
+
+说明长期投资提升的是稳定性，而非风险收益比。
+
+\subsection{波动率分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{volat.png}
+\caption{未来持有期年化波动率动态变化}
+\label{fig:volatility}
+\end{figure}
+
+从图中可以观察到：
+
+\begin{itemize}
+    \item 1年期波动率较高且变化剧烈；
+    \item 3年期波动率明显降低；
+\end{itemize}
+
+说明长期投资具有显著的风险平滑作用。
+
+\subsection{估值视角补充分析}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{pe_ratio.png}
+\caption{上证指数市盈率（PE）中位数走势}
+\label{fig:pe}
+\end{figure}
+
+从估值角度可以看出：
+
+\begin{itemize}
+    \item 高估值区间对应未来收益较低；
+    \item 低估值区间对应未来收益较高；
+\end{itemize}
+
+说明投资收益不仅取决于持有期限，也与入场时点密切相关。
+
+\subsection{本节总结}
+
+综合上述分析，可以得到以下结论：
+
+\begin{itemize}
+    \item 长期投资显著降低亏损概率；
+    \item 长期投资降低波动率，提高收益稳定性；
+    \item 长期投资降低尾部风险；
+    \item 但长期投资无法避免极端回撤；
+    \item 也不一定提高Sharpe比率；
+\end{itemize}
+
+因此可以得出更为严谨的结论：
+
+\begin{center}
+\textbf{长期投资的核心优势不在于提高收益，而在于提高结果的稳定性与可预测性。}
+\end{center}
+
+
+
+
+
+
+
+
+
+\end{document}
