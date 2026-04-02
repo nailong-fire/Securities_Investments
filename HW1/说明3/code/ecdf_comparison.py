@@ -15,7 +15,6 @@ def plot_ecdf_only():
     symbol = "sh000300"
     name = "沪深300"
     
-    print(f"正在拉取 {name} 数据并绘制 ECDF 图...")
     df = ak.stock_zh_index_daily(symbol=symbol)
     df['date'] = pd.to_datetime(df['date'])
     df = df.sort_values('date').reset_index(drop=True)
@@ -23,11 +22,9 @@ def plot_ecdf_only():
     TRADING_DAYS_1Y = 250
     TRADING_DAYS_3Y = 750
 
-    # 1. 计算样本数据
     sample_1y = (df['close'] / df['close'].shift(TRADING_DAYS_1Y) - 1.0).dropna()
     sample_3y = ((df['close'] / df['close'].shift(TRADING_DAYS_3Y)) ** (1/3) - 1.0).dropna()
 
-    # 2. 准备绘图
     plt.figure(figsize=(10, 6), dpi=150)
     
     # 定义计算 ECDF 的内置函数
@@ -43,7 +40,6 @@ def plot_ecdf_only():
     plt.plot(x1, y1, label='1年期持有期收益率 ECDF', color='steelblue', linewidth=2)
     plt.plot(x3, y3, label='3年期持有期(年化)收益率 ECDF', color='darkorange', linewidth=2)
 
-    # 3. 计算并标注关键的“亏损概率” (收益率 < 0 的概率)
     prob_loss_1y = np.mean(sample_1y < 0)
     prob_loss_3y = np.mean(sample_3y < 0)
 
@@ -56,7 +52,6 @@ def plot_ecdf_only():
     plt.annotate(f'3年期亏损概率: {prob_loss_3y:.1%}', xy=(0, prob_loss_3y), xytext=(0.1, prob_loss_3y - 0.1),
                  arrowprops=dict(arrowstyle='->', color='darkorange', lw=1.5), fontsize=11)
 
-    # 4. 图表美化
     plt.title(f"{name}：1年期 vs 3年期投资收益率累积概率分布 (ECDF)", fontsize=15, fontweight='bold', pad=15)
     plt.xlabel("收益率 (Return)", fontsize=12)
     plt.ylabel("累积概率 (即落在该收益率以下的概率)", fontsize=12)

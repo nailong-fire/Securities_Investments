@@ -11,7 +11,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
-    print(f"正在拉取 {symbol} 数据...")
     try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])
@@ -40,17 +39,14 @@ def plot_forward_kurtosis():
         if df is None or df.empty:
             continue
             
-        # 1. 计算每日的简单收益率
         df['daily_ret'] = df['close'].pct_change()
         
-        # 2. 向前计算滚动峰度 (Kurtosis)
         # 核心技巧：将数据倒序，使用内置的 rolling.kurt() 计算，然后再倒序回来
         # 注意：pandas 默认计算的是 "超额峰度" (Excess Kurtosis)，即 峰度 - 3。
         # 为了更直观地展示，我们这里手动 +3，展示真实的峰度值。
         df['fwd_kurt_1y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_1Y, min_periods=TRADING_DAYS_1Y).kurt().iloc[::-1] + 3.0
         df['fwd_kurt_3y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_3Y, min_periods=TRADING_DAYS_3Y).kurt().iloc[::-1] + 3.0
         
-        # 3. 绘图
         ax.plot(df['date'], df['fwd_kurt_1y'], label='买入后未来 1 年日收益率峰度', color='steelblue', alpha=0.7, linewidth=1.2)
         ax.plot(df['date'], df['fwd_kurt_3y'], label='买入后未来 3 年日收益率峰度', color='darkorange', alpha=0.9, linewidth=1.5)
         

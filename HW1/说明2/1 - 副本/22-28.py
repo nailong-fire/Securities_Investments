@@ -5,9 +5,6 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import seaborn as sns
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
@@ -21,9 +18,6 @@ for d in [OUTPUT_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 资产配置信息定义 (6个核心资产)
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -33,9 +27,6 @@ ASSET_INFO = {
     'money_std.csv':       {'label': '货币市场(现金)', 'color': '#ff7f0e'}
 }
 
-# ==========================================
-# 3. 读取数据与核心计算 (最大回撤阶梯)
-# ==========================================
 def load_and_calculate_mdd():
     df_list = []
     for filename, info in ASSET_INFO.items():
@@ -54,16 +45,11 @@ def load_and_calculate_mdd():
     price_df = pd.concat(df_list, axis=1).ffill().dropna()
     
     # --- 核心逻辑 ---
-    # 1. 每日动态回撤: (当天值 / 历史最高值) - 1
     daily_drawdown = (price_df / price_df.cummax()) - 1
-    # 2. 最大回撤阶梯: 截止到当天的每日回撤的最小值 (cummin)
     mdd_running = daily_drawdown.cummin()
     
     return mdd_running
 
-# ==========================================
-# 4. 绘图引擎 (22 到 28 严格递增)
-# ==========================================
 def generate_mdd_charts(mdd_df):
     print("🚀 开始生成 22-28 号【最大回撤】阶梯图表...")
     count = 22
@@ -114,9 +100,6 @@ def generate_mdd_charts(mdd_df):
     
     print("🎉 7张【最大回撤】阶梯图表已全部入库 charts 文件夹！")
 
-# ==========================================
-# 5. 【最大回撤】专属数据报表引擎 (3.xlsx)
-# ==========================================
 def generate_excel_report(mdd_df):
     print("🚀 开始生成第三份核心报表：年末【最大回撤】阶梯表...")
     

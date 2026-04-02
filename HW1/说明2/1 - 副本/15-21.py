@@ -5,9 +5,6 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import seaborn as sns
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
@@ -21,9 +18,6 @@ for d in [OUTPUT_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 资产配置信息定义 (6个核心资产)
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -33,9 +27,6 @@ ASSET_INFO = {
     'money_std.csv':       {'label': '货币市场(现金)', 'color': '#ff7f0e'}
 }
 
-# ==========================================
-# 3. 读取与处理数据
-# ==========================================
 def load_and_prepare_data():
     df_list = []
     for filename, info in ASSET_INFO.items():
@@ -60,9 +51,6 @@ def load_and_prepare_data():
     
     return drawdowns_df
 
-# ==========================================
-# 4. 绘图引擎 (15 到 21 严格递增)
-# ==========================================
 def generate_drawdown_charts(drawdowns_df):
     print("🚀 开始生成 15-21 号动态回撤可视化图表...")
     count = 15
@@ -114,9 +102,6 @@ def generate_drawdown_charts(drawdowns_df):
     
     print("🎉 7张回撤图表已全部完美入库 charts 文件夹！")
 
-# ==========================================
-# 5. 回撤数据报表引擎 (2.xlsx)
-# ==========================================
 def generate_excel_report(drawdowns_df):
     print("🚀 开始生成第二份核心报表：年末动态回撤表...")
     

@@ -11,10 +11,7 @@ index_dict = {
 
 start_date = '2000-01-01'
 
-print("开始批量拉取指数数据...")
-
 for name, symbol in index_dict.items():
-    print(f"正在获取 {name} ({symbol}) 的数据...")
     try:
         # 获取日频数据
         df = ak.stock_zh_index_daily(symbol=symbol)

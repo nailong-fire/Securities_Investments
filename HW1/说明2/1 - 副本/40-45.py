@@ -14,9 +14,6 @@ except ImportError:
     print("❌ 缺少关键防重叠库 adjustText。请在终端执行: pip install adjustText")
     exit()
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
 plt.rcParams['axes.unicode_minus'] = False 
@@ -29,9 +26,6 @@ for d in [CHART_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 核心配置定义 (资产、时段、期限)
-# ==========================================
 ASSET_CONFIG = {
     'hs300_price_std.csv': {'label': '沪深300(价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(全收益)', 'color': '#aec7e8'},
@@ -59,9 +53,6 @@ HORIZONS = {
     2520: "10年"
 }
 
-# ==========================================
-# 3. 核心导出函数
-# ==========================================
 def write_excel_with_desc(df, filename, sheet_name, desc_dict):
     excel_path = os.path.join(EXCEL_DIR, filename)
     desc_df = pd.DataFrame(list(desc_dict.items()), columns=["指标/内容", "业务含义与说明"])
@@ -70,9 +61,6 @@ def write_excel_with_desc(df, filename, sheet_name, desc_dict):
         desc_df.to_excel(writer, sheet_name='数据说明', index=False)
     print(f"📊 已生成配套报表: {filename}")
 
-# ==========================================
-# 4. 主干逻辑
-# ==========================================
 def main():
     print("🚀 正在加载标准化数据并计算分时段散点...")
     df_list = []
@@ -180,9 +168,6 @@ def main():
         print(f"✅ 生成完毕: 图表 {count}")
         count += 1
 
-    # ==========================================
-    # 5. 导出 Excel 表 10
-    # ==========================================
     df_stats = pd.DataFrame(all_stats_records)
     
     # 对输出顺序排个版，让人看得舒服

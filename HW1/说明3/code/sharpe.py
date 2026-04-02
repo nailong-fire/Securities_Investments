@@ -12,7 +12,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
-    print(f"正在拉取 {symbol} 数据...")
     try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])
@@ -41,20 +40,16 @@ def plot_forward_sharpe():
         if df is None or df.empty:
             continue
             
-        # 1. 计算分子：向前收益率 (1年期绝对收益即年化，3年期需开3次方年化)
         df['fwd_ret_1y'] = df['close'].shift(-TRADING_DAYS_1Y) / df['close'] - 1.0
         df['fwd_ret_3y_ann'] = (df['close'].shift(-TRADING_DAYS_3Y) / df['close']) ** (1/3) - 1.0
         
-        # 2. 计算分母：向前年化波动率
         df['daily_ret'] = df['close'].pct_change()
         df['fwd_vol_1y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_1Y, min_periods=TRADING_DAYS_1Y).std().iloc[::-1] * np.sqrt(250)
         df['fwd_vol_3y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_3Y, min_periods=TRADING_DAYS_3Y).std().iloc[::-1] * np.sqrt(250)
         
-        # 3. 计算夏普比率: (预期收益率 - 无风险利率) / 年化波动率
         df['fwd_sharpe_1y'] = (df['fwd_ret_1y'] - RISK_FREE_RATE) / df['fwd_vol_1y']
         df['fwd_sharpe_3y'] = (df['fwd_ret_3y_ann'] - RISK_FREE_RATE) / df['fwd_vol_3y']
         
-        # 4. 绘图
         ax.plot(df['date'], df['fwd_sharpe_1y'], label='买入后未来 1 年夏普比率', color='steelblue', alpha=0.7, linewidth=1.2)
         ax.plot(df['date'], df['fwd_sharpe_3y'], label='买入后未来 3 年夏普比率 (年化)', color='darkorange', alpha=0.9, linewidth=1.5)
         

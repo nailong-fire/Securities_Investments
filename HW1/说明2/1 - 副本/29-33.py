@@ -5,9 +5,6 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import seaborn as sns
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
 plt.rcParams['axes.unicode_minus'] = False 
@@ -20,9 +17,6 @@ for d in [CHART_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 资产配置信息定义 (统一 6 大核心资产)
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -32,9 +26,6 @@ ASSET_INFO = {
     'money_std.csv':       {'label': '货币市场(现金)', 'color': '#ff7f0e'}
 }
 
-# ==========================================
-# 3. 核心功能集成：带说明页的 Excel 导出器
-# ==========================================
 def write_excel_with_desc(df, filename, sheet_name, desc_dict):
     """通用的带说明页的 Excel 导出器"""
     excel_path = os.path.join(EXCEL_DIR, filename)
@@ -59,9 +50,7 @@ def main():
     df_price = pd.concat(df_list, axis=1).ffill().dropna()
     returns_daily = df_price.pct_change().dropna()
     
-    # ---------------------------------------------------------
     # 图表 29 & Excel 4: 年度收益率对比
-    # ---------------------------------------------------------
     annual_returns = df_price.resample('YE').last().pct_change().dropna()
     annual_returns.index = annual_returns.index.year
     annual_returns.index.name = "年份"
@@ -81,9 +70,7 @@ def main():
         {"年度收益率": "每一年最后一个交易日相较于上一年最后一个交易日的净值增长率。图表29的基础数据。"}
     )
 
-    # ---------------------------------------------------------
     # 图表 30 & Excel 5: 相关性热力图
-    # ---------------------------------------------------------
     corr_matrix = returns_daily.corr()
     
     plt.figure(figsize=(12, 10))
@@ -98,9 +85,7 @@ def main():
         {"相关系数 (Correlation)": "反映两类资产波动的同步程度。越接近 1 说明越同涨同跌，越接近 0 甚至负数，说明对冲分散风险的效果越好（如股与债）。图表30的基础数据。"}
     )
 
-    # ---------------------------------------------------------
     # 图表 31 & Excel 6: 风险-收益散点图
-    # ---------------------------------------------------------
     years = (df_price.index[-1] - df_price.index[0]).days / 365.25
     cagr = (df_price.iloc[-1] / df_price.iloc[0])**(1/years) - 1
     vol = returns_daily.std() * np.sqrt(252)
@@ -130,9 +115,7 @@ def main():
         }
     )
 
-    # ---------------------------------------------------------
     # 图表 32 & Excel 7: 滚动年化波动率
-    # ---------------------------------------------------------
     rolling_vol = returns_daily.rolling(window=252).std() * np.sqrt(252)
     rolling_vol = rolling_vol.dropna()
     rolling_vol.index.name = "日期"
@@ -154,9 +137,7 @@ def main():
         {"滚动波动率": "反映资产在过去一整年（252个交易日）里的剧烈震荡程度。高峰期通常对应市场极度恐慌或狂热的阶段（图表32）。"}
     )
 
-    # ---------------------------------------------------------
     # 图表 33 & Excel 8: 每日收益率概率分布统计
-    # ---------------------------------------------------------
     fig, ax = plt.subplots(figsize=(12, 7))
     for name in returns_daily.columns:
         color = next(info['color'] for info in ASSET_INFO.values() if info['label'] == name)

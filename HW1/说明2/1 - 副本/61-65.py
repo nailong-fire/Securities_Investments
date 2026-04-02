@@ -5,9 +5,6 @@ import seaborn as sns
 import os
 from matplotlib.lines import Line2D
 
-# ==========================================
-# 1. 环境配置 (回归最纯净的无乱码配置)
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
 plt.rcParams['axes.unicode_minus'] = False 
@@ -16,9 +13,6 @@ DATA_DIR = os.path.join('data', 'standardized')
 CHART_DIR = 'charts'
 os.makedirs(CHART_DIR, exist_ok=True)
 
-# ==========================================
-# 2. 资产配置
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -106,7 +100,6 @@ def main():
                                           label=info['label'],
                                           markerfacecolor=info['color'], markersize=12))
 
-        # ----------------- 图表美化 (动态比例尺) -----------------
         ax.set_title(f"图表{chart_num}: 核心资产 {periods_in_group[0]}-{periods_in_group[-1]} 年期定投【累计总收入】分布", 
                      pad=15, fontweight='bold')
         ax.set_xlabel("期末累计总价值的标准差 (绝对金额风险)")

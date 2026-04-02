@@ -4,9 +4,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
@@ -20,9 +17,6 @@ for d in [OUTPUT_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 资产配置信息定义
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -32,9 +26,6 @@ ASSET_INFO = {
     'money_std.csv':       {'label': '货币市场(现金)', 'color': '#ff7f0e'}
 }
 
-# ==========================================
-# 3. 读取与处理数据
-# ==========================================
 def load_and_prepare_data():
     df_list = []
     for filename, info in ASSET_INFO.items():
@@ -55,9 +46,6 @@ def load_and_prepare_data():
     
     return price_df, nv_df
 
-# ==========================================
-# 4. 绘图引擎 (01 到 14 严格递增)
-# ==========================================
 def generate_all_charts(price_df, nv_df):
     print("🚀 开始生成 14 张可视化图表...")
     count = 1
@@ -89,7 +77,6 @@ def generate_all_charts(price_df, nv_df):
         count += 1
         print(f"✅ 已生成: {label} (价格与净值图)")
 
-    # 13. 合并价格对比图 (对数坐标)
     plt.figure(figsize=(12, 7))
     for key, info in ASSET_INFO.items():
         label = info['label']
@@ -103,7 +90,6 @@ def generate_all_charts(price_df, nv_df):
     plt.savefig(os.path.join(OUTPUT_DIR, "13_All_各大类资产收盘价对比.png"), bbox_inches='tight')
     plt.close()
 
-    # 14. 合并净值对比图
     plt.figure(figsize=(12, 7))
     for key, info in ASSET_INFO.items():
         label = info['label']
@@ -117,19 +103,14 @@ def generate_all_charts(price_df, nv_df):
     plt.close()
     print("🎉 14张图表已全部存入 charts 文件夹！")
 
-# ==========================================
-# 5. 超详尽的数据报表引擎 (1.xlsx)
-# ==========================================
 def generate_excel_report(price_df):
     print("🚀 开始计算统计指标并生成详尽的 Excel 报表...")
     
-    # 1. 计算年度收益率 (每年末点位对比)
     annual_prices = price_df.resample('YE').last()
     annual_returns = annual_prices.pct_change().dropna()
     annual_returns.index = annual_returns.index.year
     annual_returns.index.name = "年份" # 明确表头
     
-    # 2. 计算核心统计指标 (期望、年化、标准差)
     stats = {}
     daily_returns = price_df.pct_change().dropna()
     years = (price_df.index[-1] - price_df.index[0]).days / 365.25
@@ -148,7 +129,6 @@ def generate_excel_report(price_df):
     stats_df = pd.DataFrame(stats).T
     stats_df.index.name = "资产名称" # 明确表头
     
-    # 3. 制作“指标说明字典”
     desc_df = pd.DataFrame({
         "指标列名": [
             "期望收益率 (均值化)", 
@@ -168,7 +148,6 @@ def generate_excel_report(price_df):
         ]
     })
     
-    # 4. 格式化输出到 Excel (移除了 xlsxwriter 依赖)
     excel_path = os.path.join(EXCEL_DIR, '1.xlsx')
     with pd.ExcelWriter(excel_path) as writer:
         stats_df.to_excel(writer, sheet_name='核心统计指标')

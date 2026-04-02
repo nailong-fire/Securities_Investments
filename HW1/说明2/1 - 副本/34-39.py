@@ -5,9 +5,6 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import seaborn as sns
 
-# ==========================================
-# 1. 环境配置与中文字体（完美复刻经典风格）
-# ==========================================
 sns.set_theme(style="whitegrid", context="talk", palette="deep")
 plt.rcParams['font.sans-serif'] = ['SimHei'] 
 plt.rcParams['axes.unicode_minus'] = False 
@@ -20,9 +17,6 @@ for d in [CHART_DIR, EXCEL_DIR]:
     if not os.path.exists(d):
         os.makedirs(d)
 
-# ==========================================
-# 2. 资产配置信息定义 (统一 6 大核心资产)
-# ==========================================
 ASSET_INFO = {
     'hs300_price_std.csv': {'label': '沪深300(大盘价格)', 'color': '#1f77b4'},
     'hs300_tr_std.csv':    {'label': '沪深300(大盘全收益)', 'color': '#aec7e8'},
@@ -32,9 +26,6 @@ ASSET_INFO = {
     'money_std.csv':       {'label': '货币市场(现金)', 'color': '#ff7f0e'}
 }
 
-# ==========================================
-# 3. 核心功能集成
-# ==========================================
 def write_excel_with_desc(df_mean, df_std, df_win_rate, filename, desc_dict):
     """通用的带说明页的 Excel 导出器（含胜率增强版）"""
     excel_path = os.path.join(EXCEL_DIR, filename)
@@ -79,9 +70,7 @@ def main():
     
     count = 34 # 顺延之前的 33 号图表
     
-    # ---------------------------------------------------------
     # 图表 34-39: 滚动持有收益率曲线 及 数据统计
-    # ---------------------------------------------------------
     for N, period_name in holding_periods.items():
         print(f"🎨 正在处理图表 {count} 及核心数据 ({N}日 / {period_name}持有)...")
         
@@ -89,18 +78,15 @@ def main():
         df_forward_ret = (df_price.shift(-N) / df_price) - 1
         df_forward_ret = df_forward_ret.dropna()
         
-        # 1. 记录均值与标准差 (转百分比)
         stats_mean[f"持有{N}天({period_name})"] = df_forward_ret.mean() * 100
         stats_std[f"持有{N}天({period_name})"] = df_forward_ret.std() * 100
         
-        # 2. 核心新增：计算跑赢债券的概率 (胜率)
         # 逻辑：逐行判断其他资产是否大于债券的收益率，然后求均值 (即 True 的占比)
         is_outperforming = df_forward_ret.gt(df_forward_ret[bond_label], axis=0)
         win_rate = is_outperforming.mean() * 100
         win_rate[bond_label] = np.nan # 债券不与自己对比，设为空值
         stats_win_rate[f"持有{N}天({period_name})"] = win_rate
         
-        # 3. 绘图
         fig, ax = plt.subplots(figsize=(12, 6))
         for key, info in ASSET_INFO.items():
             label = info['label']
@@ -118,9 +104,7 @@ def main():
         plt.close()
         count += 1
 
-    # ---------------------------------------------------------
     # Excel 9: 滚动持有综合特征报表 (含跑赢债券胜率)
-    # ---------------------------------------------------------
     df_mean_out = pd.DataFrame(stats_mean)
     df_mean_out.index.name = "资产名称"
     

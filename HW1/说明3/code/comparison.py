@@ -17,9 +17,7 @@ def calculate_rolling_mdd(price_series, window):
     return rolling_mdd
 
 def main():
-    print("正在加载数据并计算统计指标，请稍候...\n")
-    
-    # 1. 加载数据
+        
     try:
         # 假设你的文件名为 sh000001_2000_2025.csv，且包含 date 和 close 两列
         df = pd.read_csv('sh000001_2000_2025.csv')
@@ -34,7 +32,6 @@ def main():
     TRADING_DAYS_3Y = 750
     RISK_FREE_RATE = 0.02 # 假设无风险利率为 2%
 
-    # 2. 构建核心样本数据
     # 计算 1年期 滚动收益率 (绝对收益)
     df['ret_1y'] = df['close'] / df['close'].shift(TRADING_DAYS_1Y) - 1.0
     
@@ -52,7 +49,6 @@ def main():
     mdd_sample_1y = df['mdd_1y'].dropna()
     mdd_sample_3y = df['mdd_3y'].dropna()
 
-    # 3. 计算统计指标
     metrics = {
         '统计与风险指标': [
             '平均收益率 (Mean)',
@@ -89,7 +85,6 @@ def main():
         ]
     }
 
-    # 4. 格式化输出表单
     results_df = pd.DataFrame(metrics)
 
     # 定义格式化函数（百分比或保留小数）

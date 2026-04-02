@@ -4,7 +4,6 @@
 import akshare as ak
 import pandas as pd
 
-print("正在调用接口拉取上证指数数据，请稍候...")
 # 获取上证指数历史日频数据
 df = ak.stock_zh_index_daily(symbol="sh000001")
 

@@ -11,7 +11,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
-    print(f"正在拉取 {symbol} 数据...")
     try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])
@@ -39,15 +38,12 @@ def plot_forward_skewness():
         if df is None or df.empty:
             continue
             
-        # 1. 计算每日的简单收益率
         df['daily_ret'] = df['close'].pct_change()
         
-        # 2. 向前计算滚动偏度 (Skewness)
         # 将数据倒序，使用内置的 rolling.skew() 计算，然后再倒序回来
         df['fwd_skew_1y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_1Y, min_periods=TRADING_DAYS_1Y).skew().iloc[::-1]
         df['fwd_skew_3y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_3Y, min_periods=TRADING_DAYS_3Y).skew().iloc[::-1]
         
-        # 3. 绘图
         ax.plot(df['date'], df['fwd_skew_1y'], label='买入后未来 1 年日收益率偏度', color='steelblue', alpha=0.7, linewidth=1.2)
         ax.plot(df['date'], df['fwd_skew_3y'], label='买入后未来 3 年日收益率偏度', color='darkorange', alpha=0.9, linewidth=1.5)
         

@@ -12,7 +12,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
-    print(f"正在拉取 {symbol} 数据...")
     try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])

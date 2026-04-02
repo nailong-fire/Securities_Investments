@@ -2,9 +2,6 @@ import pandas as pd
 import os
 import glob
 
-# ==========================================
-# 1. 配置：2007-2025
-# ==========================================
 START_DATE = '2007-01-01'
 END_DATE = '2025-12-31'
 INPUT_DIR = os.path.join('data', 'raw')
@@ -40,8 +37,7 @@ def standardize():
             continue
             
         source_path = os.path.join(INPUT_DIR, found_file)
-        print(f"正在处理: {found_file} -> {target}")
-        
+                
         try:
             # 兼容读取 CSV 和 Excel
             if found_file.lower().endswith('.csv'):
@@ -49,26 +45,21 @@ def standardize():
             else:
                 df = pd.read_excel(source_path)
 
-            # 1. 自动定位日期和数值列
             date_col = [c for c in df.columns if '日期' in str(c) or 'date' in str(c).lower()][0]
             val_col = [c for c in df.columns if c != date_col and any(x in str(c) for x in ['Close', '收盘', '300', '1000', '值'])][0]
             
-            # 2. 核心：处理日期格式 (针对 20060101 这种整数格式)
             if df[date_col].dtype != 'object' and not pd.api.types.is_datetime64_any_dtype(df[date_col]):
                 df[date_col] = pd.to_datetime(df[date_col].astype(str), format='%Y%m%d', errors='coerce')
             else:
                 df[date_col] = pd.to_datetime(df[date_col], errors='coerce')
             
-            # 3. 清洗
             new_df = df[[date_col, val_col]].copy()
             new_df.columns = ['date', 'close']
             new_df = new_df.dropna().sort_values('date').drop_duplicates('date')
             new_df.set_index('date', inplace=True)
             
-            # 4. 截断
             final_df = new_df.loc[START_DATE:END_DATE]
             
-            # 5. 保存
             final_df.to_csv(os.path.join(OUTPUT_DIR, target), encoding='utf-8-sig')
             print(f"   ✅ 成功！样本数: {len(final_df)}")
             

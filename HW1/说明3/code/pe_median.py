@@ -2,14 +2,10 @@ import akshare as ak
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# 1. 字体与环境设置 (适配中文)
 plt.rcParams['font.family'] = ['SimHei', 'Arial Unicode MS', 'sans-serif'] 
 plt.rcParams['axes.unicode_minus'] = False 
 
-print("正在通过 AkShare 接口联网抓取上证指数真实历史估值数据，请稍候...")
-
 try:
-    # 2. 调用真实金融接口获取上证指数历史 PE-TTM (乐咕/理杏仁数据源)
     # 此接口返回真实的逐日历史估值数据
     df = ak.index_value_hist_funddb(symbol="上证指数", indicator="pe_ttm")
     
@@ -19,7 +15,6 @@ try:
     # 筛选 2000 年至今的数据
     df = df[df['日期'].dt.year >= 2000]
     
-    # 3. 绘制真实逐日走势图
     plt.figure(figsize=(14, 7))
     plt.plot(df['日期'], df['pe_ttm'], color='#1f77b4', linewidth=1.5, label="真实 PE-TTM")
     

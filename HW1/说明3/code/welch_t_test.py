@@ -9,7 +9,6 @@ def run_ttest_only():
     symbol = "sh000300"
     name = "沪深300"
     
-    print(f"正在拉取 {name} 数据进行统计检验...\n")
     df = ak.stock_zh_index_daily(symbol=symbol)
     df['date'] = pd.to_datetime(df['date'])
     df = df.sort_values('date').reset_index(drop=True)
@@ -17,16 +16,13 @@ def run_ttest_only():
     TRADING_DAYS_1Y = 250
     TRADING_DAYS_3Y = 750
 
-    # 1. 计算样本数据
     # 1年期滚动收益率
     sample_1y = (df['close'] / df['close'].shift(TRADING_DAYS_1Y) - 1.0).dropna()
     # 3年期年化滚动收益率
     sample_3y = ((df['close'] / df['close'].shift(TRADING_DAYS_3Y)) ** (1/3) - 1.0).dropna()
 
-    # 2. 进行 Welch's t-检验 (不假设方差相等，equal_var=False)
     t_stat, p_value = stats.ttest_ind(sample_1y, sample_3y, equal_var=False)
 
-    # 3. 打印学术级输出报告
     print("=" * 60)
     print(f"【双样本 Welch's t-检验结果报告 - {name}】")
     print("-" * 60)

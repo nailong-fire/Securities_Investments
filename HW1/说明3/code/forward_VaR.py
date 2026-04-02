@@ -11,7 +11,6 @@ plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
-    print(f"正在拉取 {symbol} 数据...")
     try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])
@@ -39,15 +38,12 @@ def plot_forward_var():
         if df is None or df.empty:
             continue
             
-        # 1. 计算每日的简单收益率
         df['daily_ret'] = df['close'].pct_change()
         
-        # 2. 向前计算滚动 5% 分位数 (即单日 95% VaR)
         # 逻辑：取未来 250天/750天 的单日收益率，找到从小到大排在 5% 位置的值。
         df['fwd_var_1y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_1Y, min_periods=TRADING_DAYS_1Y).quantile(0.05).iloc[::-1]
         df['fwd_var_3y'] = df['daily_ret'].iloc[::-1].rolling(window=TRADING_DAYS_3Y, min_periods=TRADING_DAYS_3Y).quantile(0.05).iloc[::-1]
         
-        # 3. 绘图 (VaR 通常为负值，代表预期最大损失的底线)
         ax.plot(df['date'], df['fwd_var_1y'], label='买入后未来 1 年内的单日 95% VaR', color='steelblue', alpha=0.7, linewidth=1.2)
         ax.plot(df['date'], df['fwd_var_3y'], label='买入后未来 3 年内的单日 95% VaR', color='darkorange', alpha=0.9, linewidth=1.5)
         

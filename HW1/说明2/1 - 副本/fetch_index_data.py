@@ -2,9 +2,6 @@ import pandas as pd
 import numpy as np
 import os
 
-# =================================================================
-# 1. 做法说明（Methodology - 官方终值匹配法）
-# =================================================================
 """
 逻辑说明：
 - 我们已知官方在 06年底 和 25年底 的确切点位。
@@ -70,11 +67,9 @@ def run_process():
         df['close_tr'] = df['close'] * initial_ratio * np.power(1 + daily_r, t_sequence)
 
         # --- D. 覆盖并保存结果 ---
-        # 1. 保存标准价格版
         price_out = os.path.join(DIR, f"{key}_price_std.csv")
         df[['date', 'close']].to_csv(price_out, index=False)
         
-        # 2. 保存标准全收益版
         tr_out = os.path.join(DIR, f"{key}_tr_std.csv")
         df[['date', 'close_tr']].rename(columns={'close_tr': 'close'}).to_csv(tr_out, index=False)
         

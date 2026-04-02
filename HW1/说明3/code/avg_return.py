@@ -12,8 +12,7 @@ plt.rcParams['axes.unicode_minus'] = False
 
 def get_index_data(symbol, start_date="2000-01-01"):
     """使用 akshare 获取指数数据"""
-    print(f"正在拉取 {symbol} 数据...")
-    try:
+        try:
         df = ak.stock_zh_index_daily(symbol=symbol)
         df['date'] = pd.to_datetime(df['date'])
         df = df[df['date'] >= start_date].sort_values('date').reset_index(drop=True)
